@@ -245,7 +245,7 @@
       label: "Urgency",
       title: "Competitor Urgency",
       original: "\"Not a big deal, I have an appointment with XYZ Plumbing in an hour anyway.\" / \"I only work with one plumber per area.\"",
-      adapted: "\"Right now [Competitor A] and [Competitor B] are taking those top-3 Map calls every day you wait.\" Only state area exclusivity if GNC actually honors it in writing.",
+      adapted: "\"When I searched [keyword] in [City] on [Date], [Competitor A] and [Competitor B] appeared in the top 3 results ahead of your listing.\" Only state area exclusivity if GNC actually honors it in writing.",
       why: "Never bluff a competitor appointment. Anchor urgency in real, observable market reality."
     },
     {
@@ -339,7 +339,7 @@
         { rank: "#3", name: "All-Season Heating", reviews: "118 reviews · 4.7", top3: true },
         { rank: "#14", name: "Northside Heating & Cooling (Ray)", reviews: "Active Angi · #1 at shop IP only", target: true }
       ],
-      narration: "\"Google shows you #1 within a mile of your own shop IP address. When I check five miles out in [Nearby Town] for 'AC repair,' you drop to spot #14 behind Comfort Air and BreezeLine. That's why you're still paying Angi for shared leads.\""
+      narration: "\"Local search results vary by location, device, and search history. When I searched 'AC repair' in [Nearby Town] on [Date], your listing appeared at spot #14 behind Comfort Air and BreezeLine—which helps explain why you're still paying Angi for shared leads.\""
     },
     dan: {
       query: "electrical panel upgrade [City]",
@@ -349,7 +349,7 @@
         { rank: "#3", name: "Tri-County Power", reviews: "76 reviews · 4.8", top3: true },
         { rank: "#22", name: "Crestline Electric (Dan)", reviews: "18 reviews · 4 trucks", target: true }
       ],
-      narration: "\"Right now you're sitting at #22 for 200-amp panel upgrades while Beacon Electric and VoltMaster are sitting in the top 3 taking those $3,000+ jobs every day.\""
+      narration: "\"When I checked 'electrical panel upgrade' in [City] on [Date], your listing appeared at #22 while Beacon Electric and VoltMaster appeared in the top 3 results.\""
     }
   };
 
@@ -418,7 +418,7 @@
           prospect: "\"Key City? Those guys barely started three years ago. I just figured they pay Google.\"",
           choices: [
             {
-              text: "\"Not in the Map pack—that part's organic. Google looks at four things: categories and service descriptions, steady reviews with replies, weekly posts with geo-tagged job photos, and consistent directory listings. Do you have anyone doing that for you every week?\"",
+              text: "\"Not in the Map pack—that part's organic. Google weighs relevance, distance, and prominence, so we keep four basics sharp every week: accurate categories and service descriptions, genuine reviews with replies, weekly posts with job photos, and consistent directory listings. Do you have anyone doing that for you every week?\"",
               pass: true,
               reply: "\"No, I barely have time to invoice.\"",
               coach: "Zero tech jargon, plain tradesman English, and ended with a diagnostic question."
@@ -475,10 +475,10 @@
           prospect: "\"Honestly, when I Google myself, I come up number one. I don't think I need SEO.\"",
           choices: [
             {
-              text: "\"Where are you searching from—your shop? Google shows you #1 within a mile of your own IP. Five miles out in [Nearby Town] for 'AC repair,' you drop to #14 while paying Angi for shared leads. 4:00 PM today or 9:00 AM tomorrow to see that map grid?\"",
+              text: "\"Where are you searching from—your shop? Local results shift based on searcher location, device, and search history. When I searched 'AC repair' in [Nearby Town] on [Date], your listing appeared at #14 while you're paying Angi for shared leads. 4:00 PM today or 9:00 AM tomorrow to walk through that dated lookup?\"",
               pass: true,
               reply: "\"Tomorrow at 9:00 works, I'll be at my desk.\"",
-              coach: "Round 2 cleared! Exposed the Shop IP trap and locked a two-option screen-share time."
+              coach: "Round 2 cleared! Explained location/device variance accurately and locked a two-option walkthrough time."
             },
             {
               text: "\"You're wrong, you're actually #14 everywhere.\"",
@@ -719,8 +719,8 @@
       rule: "Field Rule: First person to talk loses. Stay on the line through checkout + GBP invite."
     },
     split: {
-      title: "70 / 30 Fulfillment & Operating Split",
-      body: "Paige by Merchynt + human account oversight handle 70% of the work. The client's 30% is texting job photos and inviting customers to share honest feedback.",
+      title: "Agency vs. Client Responsibilities",
+      body: "Agency (Paige + human oversight) handles GBP optimization, weekly posts, review replies, directory listings, and monthly reporting. Client provides GBP manager access, genuine jobsite photos, and invites customers to share honest feedback.",
       rule: "Field Rule: Set honest 3–6 month organic expectations; pair LSA ($1,000 + 30%) only for urgent calls."
     },
     loop: {
@@ -782,40 +782,144 @@
   });
 
   // =========================================================================
-  // MODULE 6: DAILY TEAM PREP & EOD TRACKER (LOCALSTORAGE)
+  // MODULE 6: DAILY TEAM PREP & EOD TRACKER (LOCALSTORAGE — SAMPLES SEPARATED)
   // =========================================================================
-  const defaultBriefs = [
-    { company: "[FICTIONAL SAMPLE] Valley Ridge Plumbing — Mike", reviews: "28 (4.8)", rank: "#19 water heater", competitors: "Apex, Key City, Roto-Rooter", signal: "None" },
-    { company: "[FICTIONAL SAMPLE] Northside HVAC — Ray", reviews: "41 (4.7)", rank: "#14 AC repair (5 mi)", competitors: "Comfort Air, BreezeLine, All-Season", signal: "Angi / HomeAdvisor" },
-    { company: "[FICTIONAL SAMPLE] Crestline Electric — Dan", reviews: "18 (4.9)", rank: "#22 panel upgrade", competitors: "Beacon, VoltMaster, Tri-County", signal: "None" }
+  const practiceSampleBriefs = [
+    { company: "[PRACTICE SAMPLE] Valley Ridge Plumbing — Mike", reviews: "28 (4.8)", rank: "#19 water heater (dated check)", competitors: "Apex, Key City, Roto-Rooter", signal: "None" },
+    { company: "[PRACTICE SAMPLE] Northside HVAC — Ray", reviews: "41 (4.7)", rank: "#14 AC repair (Nearby Town)", competitors: "Comfort Air, BreezeLine, All-Season", signal: "Angi / HomeAdvisor" }
   ];
 
-  const defaultLogs = [
-    { prospect: "[FICTIONAL SAMPLE] Mike — Valley Ridge", stage: "Practice Example", note: "Demo row only (saved locally in this browser): $750 Pro roleplay" },
-    { prospect: "[FICTIONAL SAMPLE] Ray — Northside HVAC", stage: "Practice Example", note: "Demo row only (saved locally in this browser): screen-share booked" }
+  const practiceSampleLogs = [
+    { prospect: "[PRACTICE SAMPLE] Mike — Valley Ridge", stage: "Practice Only", note: "Example row only (never included in CSV export)" },
+    { prospect: "[PRACTICE SAMPLE] Ray — Northside HVAC", stage: "Practice Only", note: "Example row only (never included in CSV export)" }
   ];
 
-  let briefs = JSON.parse(localStorage.getItem("gnc_briefs") || "null") || defaultBriefs;
-  let logs = JSON.parse(localStorage.getItem("gnc_logs") || "null") || defaultLogs;
+  const LEGACY_SAMPLE_MARKERS = [
+    "Valley Ridge Plumbing — Mike",
+    "Northside HVAC — Ray",
+    "Crestline Electric — Dan",
+    "Mike — Valley Ridge",
+    "Ray — Northside HVAC"
+  ];
+
+  function isLegacySample(str) {
+    const val = String(str || "");
+    return val.startsWith("[FICTIONAL SAMPLE]") || LEGACY_SAMPLE_MARKERS.some((m) => val.includes(m));
+  }
+
+  function safeParseArray(key) {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function csvCell(val) {
+    let s = String(val ?? "");
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+
+  // Preserve existing saved browser storage without clearing it
+  const briefs = safeParseArray("gnc_briefs");
+  const logs = safeParseArray("gnc_logs");
 
   const briefTableBody = document.getElementById("briefTableBody");
   const eodList = document.getElementById("eodList");
 
   function renderBriefs() {
-    briefTableBody.innerHTML = "";
-    briefs.forEach((b) => {
+    briefTableBody.textContent = "";
+    const userRows = briefs.filter((b) => !isLegacySample(b.company));
+    const legacyRows = briefs.filter((b) => isLegacySample(b.company));
+
+    if (userRows.length === 0) {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td><strong>${b.company}</strong></td><td>${b.reviews}</td><td>${b.rank}</td><td>${b.competitors}</td><td>${b.signal}</td>`;
+      const td = document.createElement("td");
+      td.colSpan = 5;
+      td.textContent = "No real prospects logged yet in this browser. Add your first prospect above (practice samples below are excluded from your records).";
+      tr.appendChild(td);
+      briefTableBody.appendChild(tr);
+    }
+
+    userRows.forEach((b) => {
+      const tr = document.createElement("tr");
+      [b.company, b.reviews, b.rank, b.competitors, b.signal].forEach((val, idx) => {
+        const td = document.createElement("td");
+        if (idx === 0) {
+          const strong = document.createElement("strong");
+          strong.textContent = String(val || "");
+          td.appendChild(strong);
+        } else {
+          td.textContent = String(val || "");
+        }
+        tr.appendChild(td);
+      });
+      briefTableBody.appendChild(tr);
+    });
+
+    const sampleDisplay = legacyRows.length > 0 ? legacyRows : practiceSampleBriefs;
+    sampleDisplay.forEach((b) => {
+      const tr = document.createElement("tr");
+      tr.style.opacity = "0.72";
+      const label = String(b.company || "").includes("SAMPLE") ? b.company : `[PRACTICE SAMPLE] ${b.company}`;
+      [label, b.reviews, b.rank, b.competitors, b.signal].forEach((val) => {
+        const td = document.createElement("td");
+        td.textContent = String(val || "");
+        tr.appendChild(td);
+      });
       briefTableBody.appendChild(tr);
     });
   }
 
   function renderLogs() {
-    eodList.innerHTML = "";
-    logs.forEach((l) => {
+    eodList.textContent = "";
+    const userLogs = logs.filter((l) => !isLegacySample(l.prospect));
+    const legacyLogs = logs.filter((l) => isLegacySample(l.prospect));
+
+    if (userLogs.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "eod-item";
+      empty.textContent = "No real calls logged yet in this browser. CSV export includes only your real saved entries.";
+      eodList.appendChild(empty);
+    }
+
+    userLogs.forEach((l) => {
       const div = document.createElement("div");
       div.className = "eod-item";
-      div.innerHTML = `<div><strong>${l.prospect}</strong><div>${l.note}</div></div><span class="mono-badge">${l.stage}</span>`;
+      const left = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = String(l.prospect || "");
+      const noteDiv = document.createElement("div");
+      noteDiv.textContent = String(l.note || "");
+      left.appendChild(strong);
+      left.appendChild(noteDiv);
+      const badge = document.createElement("span");
+      badge.className = "mono-badge";
+      badge.textContent = String(l.stage || "");
+      div.appendChild(left);
+      div.appendChild(badge);
+      eodList.appendChild(div);
+    });
+
+    const sampleDisplay = legacyLogs.length > 0 ? legacyLogs : practiceSampleLogs;
+    sampleDisplay.forEach((l) => {
+      const div = document.createElement("div");
+      div.className = "eod-item";
+      div.style.opacity = "0.72";
+      const left = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = String(l.prospect || "").includes("SAMPLE") ? l.prospect : `[PRACTICE SAMPLE] ${l.prospect}`;
+      const noteDiv = document.createElement("div");
+      noteDiv.textContent = `${String(l.note || "")} (excluded from CSV export)`;
+      left.appendChild(strong);
+      left.appendChild(noteDiv);
+      const badge = document.createElement("span");
+      badge.className = "mono-badge";
+      badge.textContent = "Sample";
+      div.appendChild(left);
+      div.appendChild(badge);
       eodList.appendChild(div);
     });
   }
@@ -850,7 +954,16 @@
 
   const exportLogBtn = document.getElementById("exportLogBtn");
   exportLogBtn.addEventListener("click", () => {
-    const rows = ["Prospect,Stage,Outcome/Objection", ...logs.map((l) => `"${l.prospect}","${l.stage}","${l.note}"`)];
+    const realLogs = logs.filter((l) => !isLegacySample(l.prospect));
+    if (realLogs.length === 0) {
+      exportLogBtn.textContent = "No Real Logs";
+      setTimeout(() => (exportLogBtn.textContent = "Copy CSV"), 1800);
+      return;
+    }
+    const rows = [
+      "Prospect,Stage,Outcome/Objection",
+      ...realLogs.map((l) => [csvCell(l.prospect), csvCell(l.stage), csvCell(l.note)].join(","))
+    ];
     navigator.clipboard.writeText(rows.join("\n")).then(() => {
       exportLogBtn.textContent = "Copied CSV";
       setTimeout(() => (exportLogBtn.textContent = "Copy CSV"), 1800);
