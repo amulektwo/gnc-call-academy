@@ -435,7 +435,7 @@
           prospect: "\"No, I barely have time to invoice.\"",
           choices: [
             {
-              text: "\"We handle the full GBP optimization, citations, posts, review replies, and geo-tagged photos—you just text us job photos and ask happy customers for reviews. Month-to-month, no contract, $750/mo Pro plan. Want to use Visa or Mastercard?\" (Hold 5s silence)",
+              text: "\"We handle the full GBP optimization, citations, posts, review replies, and geo-tagged photos—you just text us job photos and invite customers to share honest feedback. Month-to-month, no contract, $750/mo Pro plan. Want to use Visa or Mastercard?\" (Hold 5s silence)",
               pass: true,
               reply: "\"Month-to-month? No 12-month lock-in? Okay, let's do Visa.\"",
               coach: "Round 1 cleared! Stable $750 Pro anchor + month-to-month + assumptive close + 5s silence."
@@ -720,7 +720,7 @@
     },
     split: {
       title: "70 / 30 Fulfillment & Operating Split",
-      body: "Paige by Merchynt + human account oversight handle 70% of the work. The client's 30% is texting job photos and asking happy customers for reviews.",
+      body: "Paige by Merchynt + human account oversight handle 70% of the work. The client's 30% is texting job photos and inviting customers to share honest feedback.",
       rule: "Field Rule: Set honest 3–6 month organic expectations; pair LSA ($1,000 + 30%) only for urgent calls."
     },
     loop: {
@@ -785,14 +785,14 @@
   // MODULE 6: DAILY TEAM PREP & EOD TRACKER (LOCALSTORAGE)
   // =========================================================================
   const defaultBriefs = [
-    { company: "Valley Ridge Plumbing — Mike", reviews: "28 (4.8)", rank: "#19 water heater", competitors: "Apex, Key City, Roto-Rooter", signal: "None" },
-    { company: "Northside HVAC — Ray", reviews: "41 (4.7)", rank: "#14 AC repair (5 mi)", competitors: "Comfort Air, BreezeLine, All-Season", signal: "Angi / HomeAdvisor" },
-    { company: "Crestline Electric — Dan", reviews: "18 (4.9)", rank: "#22 panel upgrade", competitors: "Beacon, VoltMaster, Tri-County", signal: "None" }
+    { company: "[FICTIONAL SAMPLE] Valley Ridge Plumbing — Mike", reviews: "28 (4.8)", rank: "#19 water heater", competitors: "Apex, Key City, Roto-Rooter", signal: "None" },
+    { company: "[FICTIONAL SAMPLE] Northside HVAC — Ray", reviews: "41 (4.7)", rank: "#14 AC repair (5 mi)", competitors: "Comfort Air, BreezeLine, All-Season", signal: "Angi / HomeAdvisor" },
+    { company: "[FICTIONAL SAMPLE] Crestline Electric — Dan", reviews: "18 (4.9)", rank: "#22 panel upgrade", competitors: "Beacon, VoltMaster, Tri-County", signal: "None" }
   ];
 
   const defaultLogs = [
-    { prospect: "Mike — Valley Ridge", stage: "Closed Won", note: "Confirmed month-to-month, closed $750 Pro on Visa" },
-    { prospect: "Ray — Northside HVAC", stage: "Teaching Bridge", note: "Said 'send email' -> booked 9:00 AM screen-share tomorrow" }
+    { prospect: "[FICTIONAL SAMPLE] Mike — Valley Ridge", stage: "Practice Example", note: "Demo row only (saved locally in this browser): $750 Pro roleplay" },
+    { prospect: "[FICTIONAL SAMPLE] Ray — Northside HVAC", stage: "Practice Example", note: "Demo row only (saved locally in this browser): screen-share booked" }
   ];
 
   let briefs = JSON.parse(localStorage.getItem("gnc_briefs") || "null") || defaultBriefs;
